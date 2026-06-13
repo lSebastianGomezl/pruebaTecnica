@@ -14,7 +14,6 @@ import org.openqa.selenium.By;
  */
 public class TravelBookingPage extends PageObject {
 
-    // ── Home / Search Section ─────────────────────────────────
 
     public static final Target DEPARTURE_DATE_INPUT = Target
             .the("departure date input")

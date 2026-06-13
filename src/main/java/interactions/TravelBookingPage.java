@@ -7,7 +7,6 @@ import org.openqa.selenium.By;
 
 public class TravelBookingPage extends PageObject {
 
-// ── Home / Search Section ─────────────────────────────────
 
     // Busca el input anclado a la etiqueta "Departure date"
     public static final Target DEPARTURE_DATE_INPUT = Target

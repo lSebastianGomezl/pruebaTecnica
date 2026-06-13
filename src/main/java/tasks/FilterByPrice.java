@@ -10,13 +10,7 @@ import net.serenitybdd.screenplay.annotations.Subject;
 
 import static net.serenitybdd.screenplay.Tasks.instrumented;
 
-/**
- * Task: FilterByPrice
- *
- * Sets the price range filter so only destinations
- * within the specified maximum price are displayed.
- */
-@Subject("filters destinations by maximum price #maxPrice")
+
 public class FilterByPrice implements Task {
 
     private final int maxPrice;
