@@ -1,0 +1,44 @@
+#  Datos de prueba – Travel Booking
+
+scenarios:
+  - id: TC-001-happy-path
+    departureDate: "2024-09-01"
+    returnDate: "2024-09-15"
+    adults: 2
+    children: 1
+    maxPrice: 500
+    destination: "Maldives"
+    name: "John Doe"
+    email: "johndoe@example.com"
+    socialSecurityNumber: "123-45-6789"
+    phoneNumber: "+17871234567"
+    uploadFilePath: "test_document.pdf"
+    promoCode: "PROMO10"
+
+  - id: TC-002-paris
+    departureDate: "2024-10-05"
+    returnDate: "2024-10-20"
+    adults: 1
+    children: 0
+    maxPrice: 800
+    destination: "Paris"
+    name: "Jane Smith"
+    email: "janesmith@example.com"
+    socialSecurityNumber: "987-65-4321"
+    phoneNumber: "+17877654321"
+    uploadFilePath: "test_document.pdf"
+    promoCode: "SUMMER20"
+
+  - id: TC-003-tokyo
+    departureDate: "2024-11-10"
+    returnDate: "2024-11-25"
+    adults: 3
+    children: 2
+    maxPrice: 1000
+    destination: "Tokyo"
+    name: "Bob Johnson"
+    email: "bobjohnson@example.com"
+    socialSecurityNumber: "456-78-9012"
+    phoneNumber: "+17879012345"
+    uploadFilePath: "test_document.pdf"
+    promoCode: "TRAVEL15"

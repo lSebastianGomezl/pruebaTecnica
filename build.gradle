@@ -1,0 +1,94 @@
+plugins {
+    id 'java'
+    id 'net.serenity-bdd.serenity-gradle-plugin' version '4.3.2'
+}
+
+group = 'com.travel.automation'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    serenityCoreVersion       = '4.1.20'
+    serenityScreenplayVersion = '4.1.20'
+    cucumberVersion           = '7.15.0'
+    junitVersion              = '5.10.1'
+    seleniumVersion           = '4.17.0'
+    webdrivermanagerVersion   = '5.7.0'
+    lombokVersion             = '1.18.30'
+    assertJVersion            = '3.25.1'
+    slf4jVersion              = '2.0.11'
+}
+
+dependencies {
+    implementation "net.serenity-bdd:serenity-core:${serenityCoreVersion}"
+    implementation "net.serenity-bdd:serenity-screenplay:${serenityScreenplayVersion}"
+    implementation "net.serenity-bdd:serenity-screenplay-webdriver:${serenityScreenplayVersion}"
+    implementation "net.serenity-bdd:serenity-cucumber:4.1.20"
+    implementation "net.serenity-bdd:serenity-ensure:${serenityCoreVersion}"
+
+    implementation "io.cucumber:cucumber-java:${cucumberVersion}"
+    implementation "io.cucumber:cucumber-junit-platform-engine:${cucumberVersion}"
+    //implementation "io.cucumber:cucumber-picocontainer:${cucumberVersion}"
+
+    testImplementation "org.junit.jupiter:junit-jupiter-api:${junitVersion}"
+    testImplementation "org.junit.jupiter:junit-jupiter-engine:${junitVersion}"
+    testImplementation "org.junit.platform:junit-platform-launcher:1.10.1"
+    testImplementation "org.junit.platform:junit-platform-suite:1.10.1"
+    implementation "io.cucumber:cucumber-junit-platform-engine:${cucumberVersion}"
+
+    implementation "org.seleniumhq.selenium:selenium-java:${seleniumVersion}"
+    implementation "io.github.bonigarcia:webdrivermanager:${webdrivermanagerVersion}"
+
+    implementation "org.assertj:assertj-core:${assertJVersion}"
+    compileOnly     "org.projectlombok:lombok:${lombokVersion}"
+    annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+    testCompileOnly "org.projectlombok:lombok:${lombokVersion}"
+    testAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+
+    implementation "org.slf4j:slf4j-api:${slf4jVersion}"
+    implementation "org.slf4j:slf4j-simple:${slf4jVersion}"
+
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.16.1'
+    implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.16.1'
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'junit.jupiter.execution.parallel.enabled', 'false'
+    //systemProperty 'junit.jupiter.execution.parallel.mode.default', 'concurrent'
+    //systemProperty 'junit.jupiter.execution.parallel.config.strategy', 'fixed'
+    //systemProperty 'junit.jupiter.execution.parallel.config.fixed.parallelism', '2'
+    //systemProperty 'webdriver.driver', System.getProperty('webdriver.driver', 'chrome')
+    //systemProperty 'webdriver.chrome.driver', System.getProperty('webdriver.chrome.driver', '')
+    systemProperty 'serenity.parallel.threads', '1'
+    systemProperty 'serenity.batch.count', '1'
+    systemProperty 'headless', System.getProperty('headless', 'false')
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        showStandardStreams = false
+    }
+}
+
+serenity {
+    reports             = ['single-page-html']
+    testRoot            = 'src/test/resources/features'
+    requirementsBaseDir = 'src/test/resources/features'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+test {
+    systemProperty 'file.encoding', 'UTF-8'
+}
+
+test.finalizedBy(aggregate)
