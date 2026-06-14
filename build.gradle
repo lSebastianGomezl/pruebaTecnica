@@ -16,8 +16,8 @@ repositories {
 }
 
 ext {
-    serenityCoreVersion       = '4.1.20'
-    serenityScreenplayVersion = '4.1.20'
+    serenityCoreVersion       = '4.2.34'
+    serenityScreenplayVersion = '4.2.34'
     cucumberVersion           = '7.15.0'
     junitVersion              = '5.10.1'
     seleniumVersion           = '4.17.0'
@@ -31,7 +31,7 @@ dependencies {
     implementation "net.serenity-bdd:serenity-core:${serenityCoreVersion}"
     implementation "net.serenity-bdd:serenity-screenplay:${serenityScreenplayVersion}"
     implementation "net.serenity-bdd:serenity-screenplay-webdriver:${serenityScreenplayVersion}"
-    implementation "net.serenity-bdd:serenity-cucumber:4.1.20"
+    implementation "net.serenity-bdd:serenity-cucumber:${serenityCoreVersion}"
     implementation "net.serenity-bdd:serenity-ensure:${serenityCoreVersion}"
 
     implementation "io.cucumber:cucumber-java:${cucumberVersion}"
@@ -62,6 +62,7 @@ dependencies {
 
 test {
     useJUnitPlatform()
+    systemProperties System.getProperties()
     systemProperty 'junit.jupiter.execution.parallel.enabled', 'false'
     //systemProperty 'junit.jupiter.execution.parallel.mode.default', 'concurrent'
     //systemProperty 'junit.jupiter.execution.parallel.config.strategy', 'fixed'
@@ -71,6 +72,7 @@ test {
     systemProperty 'serenity.parallel.threads', '1'
     systemProperty 'serenity.batch.count', '1'
     systemProperty 'headless', System.getProperty('headless', 'false')
+    systemProperty 'file.encoding', 'UTF-8'
     testLogging {
         events 'passed', 'skipped', 'failed'
         showStandardStreams = false
@@ -87,8 +89,10 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
-test {
-    systemProperty 'file.encoding', 'UTF-8'
+test.finalizedBy(aggregate)
+
+tasks.register('cleanTarget', Delete) {
+    delete 'target'
 }
 
-test.finalizedBy(aggregate)
+test.dependsOn(cleanTarget)

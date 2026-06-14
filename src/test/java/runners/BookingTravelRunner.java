@@ -18,7 +18,7 @@ import static io.cucumber.junit.platform.engine.Constants.FILTER_TAGS_PROPERTY_N
 @ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "stepdefinitions")
 @ConfigurationParameter(
         key = PLUGIN_PROPERTY_NAME,
-        value = "pretty, summary"
+        value = "pretty, summary, io.cucumber.core.plugin.SerenityReporterParallel"
 )
 @ConfigurationParameter(
         key = FILTER_TAGS_PROPERTY_NAME,

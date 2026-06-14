@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="4" name="Reservar un destino turístico en línea" skipped="3" tests="7" time="90.12" timestamp="2026-06-14 12:46:19"><testcase name="Reserva exitosa con código promocional y filtro de precio"><failure message="&#13;&#10;Expected: an element that is enabled&#13;&#10;     but: the element identified by [[ChromeDriver: chrome on windows (c47dd4278a2682fced47abd497081d2a)] -&gt; xpath: //button[contains(.,'Pay now')]] [PAY NOW] was not enabled" type="java.lang.AssertionError">&#13;
+Expected: an element that is enabled&#13;
+     but: the element identified by [[ChromeDriver: chrome on windows (c47dd4278a2682fced47abd497081d2a)] -&gt; xpath: //button[contains(.,'Pay now')]] [PAY NOW] was not enabled</failure><system-err>&#13;
+Expected: an element that is enabled&#13;
+     but: the element identified by [[ChromeDriver: chrome on windows (c47dd4278a2682fced47abd497081d2a)] -&gt; xpath: //button[contains(.,'Pay now')]] [PAY NOW] was not enabled&#13;
+tasks.PayNow.performAs(PayNow.java:16)&#13;
+stepdefinitions.BookingTravelStepDefinition.haceClicEnPAGARAHORA(BookingTravelStepDefinition.java:129)&#13;
+worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69)&#13;
+worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)&#13;
+</system-err></testcase><testcase name="Reservar múltiples destinos con diferentes configuraciones"><failure message="&#13;&#10;Expected: an element that is enabled&#13;&#10;     but: the element identified by [[ChromeDriver: chrome on windows (c47dd4278a2682fced47abd497081d2a)] -&gt; xpath: //button[contains(.,'Pay now')]] [PAY NOW] was not enabled" type="java.lang.AssertionError">&#13;
+Expected: an element that is enabled&#13;
+     but: the element identified by [[ChromeDriver: chrome on windows (c47dd4278a2682fced47abd497081d2a)] -&gt; xpath: //button[contains(.,'Pay now')]] [PAY NOW] was not enabled</failure><system-err>&#13;
+Expected: an element that is enabled&#13;
+     but: the element identified by [[ChromeDriver: chrome on windows (c47dd4278a2682fced47abd497081d2a)] -&gt; xpath: //button[contains(.,'Pay now')]] [PAY NOW] was not enabled&#13;
+tasks.PayNow.performAs(PayNow.java:16)&#13;
+stepdefinitions.BookingTravelStepDefinition.haceClicEnPAGARAHORA(BookingTravelStepDefinition.java:129)&#13;
+worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69)&#13;
+worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)&#13;
+</system-err></testcase></testsuite>

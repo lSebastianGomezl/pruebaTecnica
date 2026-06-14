@@ -7,9 +7,12 @@ import io.cucumber.java.es.Cuando;
 import io.cucumber.java.es.Dado;
 import io.cucumber.java.es.Entonces;
 import model.BookingData;
+import net.serenitybdd.annotations.Managed;
+import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
 import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.actors.OnStage;
 import net.serenitybdd.screenplay.actors.OnlineCast;
+import org.openqa.selenium.WebDriver;
 import questions.ClimateMessage;
 import tasks.*;
 import java.util.Map;
@@ -24,13 +27,16 @@ public class BookingTravelStepDefinition {
 
 
     private final BookingData.BookingDataBuilder dataBuilder = BookingData.builder();
+
+    @Managed
+    public WebDriver hooksDriver;
     private String uploadFileName = "test_document.pdf";
 
 
     @Before
     public void setUpActor() {
         OnStage.setTheStage(new OnlineCast());
-        OnStage.theActorCalled("Traveller");
+        OnStage.theActorCalled("Traveller").can(BrowseTheWeb.with(hooksDriver));
     }
 
     @After
@@ -65,15 +71,13 @@ public class BookingTravelStepDefinition {
                         partial.getAdults(),
                         partial.getChildren()
                 ),
-                Click.on(TravelBookingPage.SELECT_DESTINATION_BUTTON)
+                SelectDestinationButton.on()
         );
     }
 
     @Cuando("hace clic en CARGAR MÁS para mostrar todos los destinos")
     public void haceClicEnCARGARMÁSParaMostrarTodosLosDestinos() {
-        theActorInTheSpotlight().attemptsTo(
-                Click.on(TravelBookingPage.LOAD_MORE_BUTTON)
-        );
+        theActorInTheSpotlight().attemptsTo(ClickButtonLead.on());
     }
 
     @Cuando("filtra los destinos por un precio máximo de {string}")
@@ -116,19 +120,24 @@ public class BookingTravelStepDefinition {
     @Cuando("acepta los términos y condiciones")
     public void aceptaLosTérminosYCondiciones() {
         theActorInTheSpotlight().attemptsTo(
-                net.serenitybdd.screenplay.actions.Click.on(TravelBookingPage.TERMS_CHECKBOX)
+                ClickTermsAndConditions.on()
         );
     }
 
     @Cuando("hace clic en PAGAR AHORA")
     public void haceClicEnPAGARAHORA() {
-        theActorInTheSpotlight().attemptsTo(
-                //Click.on(TravelBookingPage.PAY_NOW_BUTTON)
+       theActorInTheSpotlight().attemptsTo(
+              PayNow.now()
         );
     }
 
     @Entonces("el sistema debe mostrar el mensaje {string}")
     public void elSistemaDebeMostrarElMensaje(String expectedMessage) {
+//        theActorInTheSpotlight().should(
+//                seeThat("el botón Pagar Ahora está deshabilitado",
+//                        actor -> ClimateMessage.isDisabledFor(actor),
+//                        equalTo(true))
+//        );
         theActorInTheSpotlight().should(
                 seeThat(
                         ClimateMessage.displayed(),
